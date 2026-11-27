@@ -8,17 +8,17 @@ import PwaInstallButton from "../components/PwaInstallButton";
 
 const statusConfig = {
   supported: {
-    label: "Verified Fact",
+    label: "Supported",
     marker: "✓",
     classes: "bg-emerald-50 text-emerald-800 ring-emerald-200/80",
   },
   contradicted: {
-    label: "Contradicted / Inaccurate",
+    label: "Contradicted",
     marker: "✕",
     classes: "bg-rose-50 text-rose-800 ring-rose-200/80",
   },
   insufficient_evidence: {
-    label: "Unconfirmed",
+    label: "Uncertain",
     marker: "?",
     classes: "bg-amber-50 text-amber-800 ring-amber-200/80",
   },
@@ -120,7 +120,7 @@ export default function Home() {
       setSources(Array.isArray(data.sources) ? data.sources : []);
       setClaimChecks(Array.isArray(data.claimChecks) ? data.claimChecks : []);
     } catch (err) {
-      setError(err.message || "Unable to connect to the backend server.");
+      setError(err.message || "Unable to connect to the backend.");
     } finally {
       setLoading(false);
     }
@@ -151,12 +151,12 @@ export default function Home() {
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(data.message || data.error || "Failed to process PDF.");
+        throw new Error(data.message || data.error || "Failed to upload PDF.");
       }
 
       setDocumentId(data.documentId);
     } catch (err) {
-      setError(err.message || "Failed to read and process the PDF document.");
+      setError(err.message || "Failed to upload document.");
     } finally {
       setUploadLoading(false);
     }
@@ -168,7 +168,7 @@ export default function Home() {
     if (!question.trim() || loading) return;
 
     if (!documentId) {
-      setError("Please upload and index a PDF document first.");
+      setError("Please upload and process a PDF document first.");
       return;
     }
 
@@ -197,22 +197,22 @@ export default function Home() {
 
       if (!response.ok) {
         throw new Error(
-          data.error || data.message || "Document search failed.",
+          data.error || data.message || "Document question failed.",
         );
       }
 
       if (!data.success || typeof data.answer !== "string") {
-        throw new Error("Invalid response received from document search.");
+        throw new Error("Invalid response received from document query.");
       }
 
       setAnswer(data.answer);
-      setProvider(data.provider || "Document AI");
+      setProvider(data.provider || "RAG");
       setDocumentSources(
         Array.isArray(data.chunksUsed) ? data.chunksUsed : [],
       );
       setClaimChecks(Array.isArray(data.claimChecks) ? data.claimChecks : []);
     } catch (err) {
-      setError(err.message || "Unable to search within the uploaded document.");
+      setError(err.message || "Unable to answer from document.");
     } finally {
       setLoading(false);
     }
@@ -255,10 +255,11 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen bg-[#fafaf9] text-neutral-900 antialiased">
-      {/* Clean Editorial Header */}
+      {/* Editorial Header */}
       <header className="sticky top-0 z-20 border-b border-neutral-200/80 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
           <Link href="/" className="group flex items-center gap-2.5">
+            {/* Clean Monogram Brand Mark */}
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-900 text-xs font-bold tracking-tight text-white shadow-2xs transition group-hover:bg-neutral-800">
               RP
             </div>
@@ -268,7 +269,7 @@ export default function Home() {
                 ResearchPilot
               </h1>
               <p className="text-[10px] text-neutral-500">
-                AI Research & Fact-Checking Workspace
+                Editorial research workspace
               </p>
             </div>
           </Link>
@@ -276,16 +277,16 @@ export default function Home() {
           <div className="flex items-center gap-2.5">
             <div className="hidden items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-[11px] font-medium text-neutral-600 sm:flex">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-              System Ready
+              Engine Online
             </div>
             <PwaInstallButton />
           </div>
         </div>
       </header>
 
-      {/* Main Container */}
+      {/* Main Workspace Viewport */}
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
-        {/* Research Input Form */}
+        {/* Research Question & Mode Form */}
         <ResearchForm
           question={question}
           setQuestion={setQuestion}
@@ -311,7 +312,7 @@ export default function Home() {
             role="alert"
             className="mx-auto mt-6 max-w-3xl rounded-xl border border-rose-200 bg-rose-50/80 p-3.5 text-xs text-rose-800 shadow-2xs sm:text-sm"
           >
-            <p className="font-semibold">Notice</p>
+            <p className="font-semibold">Research request could not be completed</p>
             <p className="mt-1 break-words text-rose-700">{error}</p>
           </div>
         )}
@@ -329,10 +330,10 @@ export default function Home() {
 
               <div>
                 <h3 className="text-sm font-semibold text-neutral-900">
-                  Synthesizing & Fact-Checking Research
+                  Synthesizing Research Evidence
                 </h3>
                 <p className="text-xs text-neutral-500">
-                  Retrieving source evidence and testing every statement against original text...
+                  Retrieving source passages, evaluating claims, and drafting synthesis...
                 </p>
               </div>
             </div>
@@ -345,59 +346,7 @@ export default function Home() {
           </section>
         )}
 
-        {/* 3-Step Simple Guide for New Visitors (Visible before query) */}
-        {!answer && !loading && (
-          <div className="mx-auto mt-12 max-w-3xl border-t border-neutral-200/80 pt-8 text-left">
-            <div className="text-center sm:text-left">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
-                How It Works in 3 Easy Steps
-              </h3>
-              <p className="mt-0.5 text-xs text-neutral-500">
-                A simple workflow to get factual research you can actually trust:
-              </p>
-            </div>
-
-            <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-              <div className="rounded-xl border border-neutral-200/90 bg-white p-4 shadow-2xs">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-neutral-100 text-xs font-bold text-neutral-900">
-                  1
-                </div>
-                <h4 className="mt-3 text-xs font-bold text-neutral-900">
-                  Choose Your Source
-                </h4>
-                <p className="mt-1 text-xs leading-relaxed text-neutral-500">
-                  Pick <strong>Live Web</strong> to search current articles, or upload your own <strong>PDF paper</strong>.
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-neutral-200/90 bg-white p-4 shadow-2xs">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-neutral-100 text-xs font-bold text-neutral-900">
-                  2
-                </div>
-                <h4 className="mt-3 text-xs font-bold text-neutral-900">
-                  Ask Any Question
-                </h4>
-                <p className="mt-1 text-xs leading-relaxed text-neutral-500">
-                  Ask for tech comparisons, methodology summaries, benchmark findings, or formulas.
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-neutral-200/90 bg-white p-4 shadow-2xs">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-neutral-100 text-xs font-bold text-neutral-900">
-                  3
-                </div>
-                <h4 className="mt-3 text-xs font-bold text-neutral-900">
-                  Read Verified Proof
-                </h4>
-                <p className="mt-1 text-xs leading-relaxed text-neutral-500">
-                  Get a clean report with exact web links, PDF page quotes, and factual verification.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Research Output & Verified Claims */}
+        {/* Research Synthesis & Evidence Output */}
         <ResearchResults
           answer={answer}
           provider={provider}
@@ -419,7 +368,7 @@ export default function Home() {
           isValidHttpUrl={isValidHttpUrl}
         />
 
-        {/* Minimal Footer */}
+        {/* Minimal Editorial Footer */}
         <footer className="mt-16 border-t border-neutral-200/80 pt-6 text-center text-xs text-neutral-400">
           ResearchPilot · Evidence-based research intelligence
         </footer>
