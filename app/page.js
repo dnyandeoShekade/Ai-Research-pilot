@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import ResearchForm from "../components/ResearchForm";
 import ResearchResults from "../components/ResearchResults";
 import PwaInstallButton from "../components/PwaInstallButton";
@@ -259,7 +260,7 @@ export default function Home() {
       {/* Header */}
       <header className="sticky top-0 z-10 border-b border-slate-200/70 bg-white/90 shadow-[0_2px_12px_-10px_rgba(15,23,42,0.28)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2.5 sm:px-8">
-          <a href="/" className="group flex items-center gap-3">
+          <Link href="/" className="group flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-base font-bold text-white shadow-md shadow-indigo-200/70 transition group-hover:rotate-[-4deg]">
               <span aria-hidden="true">✳</span>
             </div>
@@ -272,7 +273,7 @@ export default function Home() {
                 AI-powered research workspace
               </p>
             </div>
-          </a>
+          </Link>
 
           <div className="flex items-center gap-2">
             <div className="hidden items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-medium text-slate-600 shadow-sm sm:flex">

@@ -286,8 +286,9 @@ export default function ResearchResults({
                   </h3>
 
                   <p className="mt-2 text-sm leading-6 text-slate-500">
-                    AI-assisted checks against retrieved source content. These
-                    results may be incomplete and are not definitive proof.
+                    Factual claims extracted from this report and checked
+                    against retrieved source content. AI-assisted results may
+                    be incomplete and are not definitive proof.
                   </p>
                 </div>
 
