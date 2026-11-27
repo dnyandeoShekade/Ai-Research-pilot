@@ -10,17 +10,17 @@ const statusConfig = {
   supported: {
     label: "Supported",
     marker: "✓",
-    classes: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+    classes: "bg-emerald-50 text-emerald-800 ring-emerald-200/80",
   },
   contradicted: {
     label: "Contradicted",
-    marker: "!",
-    classes: "bg-red-50 text-red-700 ring-red-200",
+    marker: "✕",
+    classes: "bg-rose-50 text-rose-800 ring-rose-200/80",
   },
   insufficient_evidence: {
-    label: "Insufficient evidence",
+    label: "Uncertain",
     marker: "?",
-    classes: "bg-amber-50 text-amber-800 ring-amber-200",
+    classes: "bg-amber-50 text-amber-800 ring-amber-200/80",
   },
 };
 
@@ -29,7 +29,9 @@ function normalizeStatus(status) {
     .toLowerCase()
     .replace(/[\s-]+/g, "_");
 }
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
 function isValidHttpUrl(value) {
   try {
     return ["http:", "https:"].includes(new URL(value).protocol);
@@ -58,7 +60,6 @@ export default function Home() {
 
   useEffect(() => {
     if (!pdfUrl) return;
-
     return () => URL.revokeObjectURL(pdfUrl);
   }, [pdfUrl]);
 
@@ -150,23 +151,16 @@ export default function Home() {
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(data.error || "PDF upload failed.");
+        throw new Error(data.message || data.error || "Failed to upload PDF.");
       }
 
       setDocumentId(data.documentId);
-      setMode("documents");
-      console.log("Uploaded document ID:", data.documentId);
     } catch (err) {
-      setError(err.message || "Unable to upload the PDF.");
+      setError(err.message || "Failed to upload document.");
     } finally {
       setUploadLoading(false);
     }
   }
-
-  // async function handleAskDocument(event) {
-  //   event.preventDefault();
-
-  //   if (!question.trim() || loading) return;
 
   async function handleAskDocument(event) {
     event.preventDefault();
@@ -174,7 +168,7 @@ export default function Home() {
     if (!question.trim() || loading) return;
 
     if (!documentId) {
-      setError("Please upload a PDF before asking a question.");
+      setError("Please upload and process a PDF document first.");
       return;
     }
 
@@ -201,42 +195,50 @@ export default function Home() {
 
       const data = await response.json();
 
-      if (!response.ok || !data.success) {
-        throw new Error(data.error || "Document question failed.");
+      if (!response.ok) {
+        throw new Error(
+          data.error || data.message || "Document question failed.",
+        );
+      }
+
+      if (!data.success || typeof data.answer !== "string") {
+        throw new Error("Invalid response received from document query.");
       }
 
       setAnswer(data.answer);
-      setProvider(data.provider || "AI");
-      setDocumentSources(Array.isArray(data.sources) ? data.sources : []);
+      setProvider(data.provider || "RAG");
+      setDocumentSources(
+        Array.isArray(data.chunksUsed) ? data.chunksUsed : [],
+      );
+      setClaimChecks(Array.isArray(data.claimChecks) ? data.claimChecks : []);
     } catch (err) {
-      setError(err.message || "Unable to answer from your documents.");
+      setError(err.message || "Unable to answer from document.");
     } finally {
       setLoading(false);
     }
   }
 
-  async function handleCopy() {
-    try {
-      await navigator.clipboard.writeText(answer);
-      setCopyMessage("Answer copied!");
-    } catch {
-      setError("Could not copy the answer. Please copy it manually.");
-      setCopyMessage("");
-    }
+  function handleCopy() {
+    if (!answer) return;
+
+    navigator.clipboard
+      .writeText(answer)
+      .then(() => {
+        setCopyMessage("Copied to clipboard");
+        setTimeout(() => setCopyMessage(""), 2500);
+      })
+      .catch(() => {
+        setCopyMessage("Failed to copy");
+        setTimeout(() => setCopyMessage(""), 2500);
+      });
   }
 
   const verificationSummary = claimChecks.reduce(
     (summary, item) => {
       const status = normalizeStatus(item.status);
-
-      if (status === "supported") {
-        summary.supported += 1;
-      } else if (status === "contradicted") {
-        summary.contradicted += 1;
-      } else {
-        summary.uncertain += 1;
-      }
-
+      if (status === "supported") summary.supported += 1;
+      else if (status === "contradicted") summary.contradicted += 1;
+      else summary.uncertain += 1;
       return summary;
     },
     {
@@ -252,44 +254,39 @@ export default function Home() {
   );
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f7f7fc] text-slate-900">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[34rem] bg-[radial-gradient(ellipse_at_top,_rgba(99,102,241,0.12),_transparent_68%)]"
-      />
-      {/* Header */}
-      <header className="sticky top-0 z-10 border-b border-slate-200/70 bg-white/90 shadow-[0_2px_12px_-10px_rgba(15,23,42,0.28)] backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2.5 sm:px-8">
-          <Link href="/" className="group flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-base font-bold text-white shadow-md shadow-indigo-200/70 transition group-hover:rotate-[-4deg]">
-              <span aria-hidden="true">✳</span>
+    <main className="relative min-h-screen bg-[#fafaf9] text-neutral-900 antialiased">
+      {/* Editorial Header */}
+      <header className="sticky top-0 z-20 border-b border-neutral-200/80 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+          <Link href="/" className="group flex items-center gap-2.5">
+            {/* Clean Monogram Brand Mark */}
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-900 text-xs font-bold tracking-tight text-white shadow-2xs transition group-hover:bg-neutral-800">
+              RP
             </div>
 
             <div>
-              <h1 className="text-sm font-bold tracking-tight text-slate-900 sm:text-[15px]">
+              <h1 className="text-sm font-bold tracking-tight text-neutral-900">
                 ResearchPilot
               </h1>
-              <p className="text-[10px] leading-4 text-slate-500">
-                AI-powered research workspace
+              <p className="text-[10px] text-neutral-500">
+                Editorial research workspace
               </p>
             </div>
           </Link>
 
-          <div className="flex items-center gap-2">
-            <div className="hidden items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-medium text-slate-600 shadow-sm sm:flex">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-400 opacity-50" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-500" />
-              </span>
-              Research assistant
+          <div className="flex items-center gap-2.5">
+            <div className="hidden items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-[11px] font-medium text-neutral-600 sm:flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+              Engine Online
             </div>
             <PwaInstallButton />
           </div>
         </div>
       </header>
 
-      <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-7 sm:px-8 sm:pt-9">
-        {/* Hero and question form */}
+      {/* Main Workspace Viewport */}
+      <div className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
+        {/* Research Question & Mode Form */}
         <ResearchForm
           question={question}
           setQuestion={setQuestion}
@@ -309,44 +306,47 @@ export default function Home() {
           handleUpload={handleUpload}
         />
 
-        {/* Error message */}
+        {/* Error Alert Box */}
         {error && (
           <div
             role="alert"
-            className="mx-auto mt-8 max-w-4xl rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 shadow-sm"
+            className="mx-auto mt-6 max-w-3xl rounded-xl border border-rose-200 bg-rose-50/80 p-3.5 text-xs text-rose-800 shadow-2xs sm:text-sm"
           >
-            <p className="font-semibold">Research could not be completed</p>
-            <p className="mt-1 break-words">{error}</p>
+            <p className="font-semibold">Research request could not be completed</p>
+            <p className="mt-1 break-words text-rose-700">{error}</p>
           </div>
         )}
 
-        {/* Loading state */}
+        {/* Loading State Skeleton */}
         {loading && (
           <section
             aria-live="polite"
-            className="mx-auto mt-8 max-w-4xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
+            className="mx-auto mt-6 max-w-3xl rounded-2xl border border-neutral-200 bg-white p-5 shadow-xs"
           >
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 animate-pulse items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                ✳
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-100 text-xs font-semibold text-neutral-700">
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-neutral-300 border-t-neutral-800" />
               </div>
 
               <div>
-                <h3 className="font-semibold">Working on your research</h3>
-                <p className="mt-1 text-sm text-slate-500">
-                  Your answer will appear here when it is ready.
+                <h3 className="text-sm font-semibold text-neutral-900">
+                  Synthesizing Research Evidence
+                </h3>
+                <p className="text-xs text-neutral-500">
+                  Retrieving source passages, evaluating claims, and drafting synthesis...
                 </p>
               </div>
             </div>
 
-            <div className="mt-6 space-y-3">
-              <div className="h-3 w-full animate-pulse rounded-full bg-slate-100" />
-              <div className="h-3 w-5/6 animate-pulse rounded-full bg-slate-100" />
-              <div className="h-3 w-2/3 animate-pulse rounded-full bg-slate-100" />
+            <div className="mt-4 space-y-2.5">
+              <div className="h-2.5 w-full animate-pulse rounded-full bg-neutral-100" />
+              <div className="h-2.5 w-5/6 animate-pulse rounded-full bg-neutral-100" />
+              <div className="h-2.5 w-2/3 animate-pulse rounded-full bg-neutral-100" />
             </div>
           </section>
         )}
 
+        {/* Research Synthesis & Evidence Output */}
         <ResearchResults
           answer={answer}
           provider={provider}
@@ -368,9 +368,9 @@ export default function Home() {
           isValidHttpUrl={isValidHttpUrl}
         />
 
-        {/* Footer */}
-        <footer className="mt-12 border-t border-slate-200/80 pt-5 text-center text-[11px] text-slate-400">
-          ResearchPilot · Built for curious minds
+        {/* Minimal Editorial Footer */}
+        <footer className="mt-16 border-t border-neutral-200/80 pt-6 text-center text-xs text-neutral-400">
+          ResearchPilot · Evidence-based research intelligence
         </footer>
       </div>
     </main>
