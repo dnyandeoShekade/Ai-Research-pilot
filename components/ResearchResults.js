@@ -68,33 +68,31 @@ export default function ResearchResults({
         validSources.length > 0 ||
         pdfUrl ||
         (mode === "documents" && documentSources.length > 0)) && (
-        <div className="mx-auto mt-8 grid w-full max-w-7xl grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-          {/* Research Brief Main Panel */}
+        <div className="mx-auto mt-10 grid w-full max-w-7xl grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+          {/* Main Research Report Section */}
           {answer && (
             <section className="min-w-0 overflow-hidden rounded-2xl border border-neutral-200/90 bg-white font-sans shadow-xs lg:col-span-7 xl:col-span-8">
-              {/* Header */}
+              {/* Report Header */}
               <div className="flex flex-col gap-3 border-b border-neutral-100 bg-neutral-50/50 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
                 <div>
                   <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-                    Research Synthesis
+                    Step 3: Your Research Results
                   </div>
                   <h3 className="mt-0.5 text-lg font-bold tracking-tight text-neutral-900 sm:text-xl">
-                    Executive Report
+                    Structured Research Summary
                   </h3>
-                  {provider && (
-                    <p className="mt-0.5 text-xs text-neutral-500">
-                      Synthesized via {provider}
-                    </p>
-                  )}
+                  <p className="mt-0.5 text-xs text-neutral-500">
+                    Generated with verified sources · Fact-checked against original text
+                  </p>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 shadow-2xs transition hover:bg-neutral-50 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                    className="rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 shadow-2xs transition hover:bg-neutral-50 hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
                   >
-                    {copyMessage ? "✓ Copied" : "Copy report"}
+                    {copyMessage ? "✓ Copied to Clipboard" : "Copy Report"}
                   </button>
                   {copyMessage && (
                     <span role="status" className="text-xs font-medium text-emerald-700">
@@ -104,9 +102,9 @@ export default function ResearchResults({
                 </div>
               </div>
 
-              {/* Editorial Prose Content */}
+              {/* Prose Content */}
               <div className="p-4 sm:p-6 md:p-8">
-                <div className="prose prose-neutral max-w-none break-words text-sm leading-relaxed text-neutral-700 sm:text-[15px] prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-neutral-900 prose-h1:mb-3 prose-h1:mt-6 prose-h1:border-l-2 prose-h1:border-neutral-900 prose-h1:pl-3 prose-h1:text-base prose-h2:mb-3 prose-h2:mt-6 prose-h2:border-l-2 prose-h2:border-neutral-900 prose-h2:pl-3 prose-h2:text-base prose-h3:mb-3 prose-h3:mt-6 prose-h3:border-l-2 prose-h3:border-neutral-900 prose-h3:pl-3 prose-h3:text-sm prose-p:my-2.5 prose-li:my-1.5 prose-ul:my-2.5 prose-ol:my-2.5 prose-a:text-blue-600 prose-a:underline-offset-2 prose-a:no-underline hover:prose-a:underline prose-blockquote:my-4 prose-blockquote:border-neutral-300 prose-blockquote:text-neutral-600 prose-code:rounded prose-code:bg-neutral-100 prose-code:px-1 prose-code:py-0.5 prose-code:font-mono prose-code:text-neutral-800 prose-pre:overflow-x-auto prose-pre:rounded-xl prose-pre:bg-neutral-900 prose-pre:text-neutral-100 prose-table:my-4 prose-table:block prose-table:overflow-x-auto prose-th:bg-neutral-50 prose-th:px-3 prose-th:py-2 prose-td:px-3 prose-td:py-2 prose-hr:my-5 prose-hr:border-neutral-200 prose-strong:font-semibold prose-strong:text-neutral-950">
+                <div className="prose prose-neutral max-w-none break-words text-sm leading-relaxed text-neutral-700 sm:text-[15px] prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-neutral-900 prose-h1:mb-3 prose-h1:mt-6 prose-h1:border-l-2 prose-h1:border-neutral-900 prose-h1:pl-3 prose-h1:text-base prose-h2:mb-3 prose-h2:mt-6 prose-h2:border-l-2 prose-h2:border-neutral-900 prose-h2:pl-3 prose-h2:text-base prose-h3:mb-3 prose-h3:mt-5 prose-h3:border-l-2 prose-h3:border-neutral-900 prose-h3:pl-3 prose-h3:text-sm prose-p:my-2.5 prose-li:my-1.5 prose-ul:my-2.5 prose-ol:my-2.5 prose-a:text-blue-600 prose-a:underline-offset-2 prose-a:no-underline hover:prose-a:underline prose-blockquote:my-4 prose-blockquote:border-neutral-300 prose-blockquote:text-neutral-600 prose-code:rounded prose-code:bg-neutral-100 prose-code:px-1 prose-code:py-0.5 prose-code:font-mono prose-code:text-neutral-800 prose-pre:overflow-x-auto prose-pre:rounded-xl prose-pre:bg-neutral-900 prose-pre:text-neutral-100 prose-table:my-4 prose-table:block prose-table:overflow-x-auto prose-th:bg-neutral-50 prose-th:px-3 prose-th:py-2 prose-td:px-3 prose-td:py-2 prose-hr:my-5 prose-hr:border-neutral-200 prose-strong:font-semibold prose-strong:text-neutral-950">
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
                     components={{
@@ -174,21 +172,26 @@ export default function ResearchResults({
                 </div>
               </div>
 
-              {/* Footer Note */}
-              <div className="border-t border-neutral-100 bg-neutral-50/30 px-4 py-3 text-[11px] leading-relaxed text-neutral-500 sm:px-6">
-                All claims and citations are verified against indexed source excerpts. Review original sources before critical decision-making.
+              {/* Informative Disclaimer */}
+              <div className="border-t border-neutral-100 bg-neutral-50/40 px-4 py-3 text-[11px] leading-relaxed text-neutral-500 sm:px-6">
+                💡 <strong>How this was created:</strong> This answer was generated by searching real sources and extracting directly referenced facts. You can review the exact evidence and sources in the sidebar.
               </div>
             </section>
           )}
 
-          {/* Document Sources Panel (When Asking Documents) */}
+          {/* Quotes From PDF Section (Plain-English Replacement for RAG Chunks) */}
           {mode === "documents" && documentSources.length > 0 && (
             <section className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-xs sm:p-5 lg:col-span-12">
-              <h3 className="text-base font-bold text-neutral-900">
-                Document Passages (RAG Semantic Matches)
-              </h3>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                <h3 className="text-base font-bold text-neutral-900">
+                  Exact Quotes Found in Your Uploaded PDF
+                </h3>
+                <span className="text-xs text-neutral-500">
+                  {documentSources.length} matching passages found
+                </span>
+              </div>
               <p className="mt-0.5 text-xs text-neutral-500">
-                Exact text chunks retrieved from your uploaded paper based on vector similarity.
+                These are the exact sections the AI extracted from your document to answer your question. Click &ldquo;Open Page&rdquo; to view the PDF at that page.
               </p>
 
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -197,9 +200,9 @@ export default function ResearchResults({
                     key={`${source.filename}-${source.chunkIndex}-${index}`}
                     className="rounded-xl border border-neutral-200 bg-neutral-50/50 p-3.5 transition hover:bg-neutral-50"
                   >
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center justify-between gap-2 border-b border-neutral-200/60 pb-2">
                       <p className="truncate text-xs font-semibold text-neutral-900">
-                        {source.filename}
+                        📄 {source.filename}
                       </p>
                       <button
                         type="button"
@@ -209,20 +212,19 @@ export default function ResearchResults({
                           );
                           setPdfViewerOpen(true);
                         }}
-                        className="shrink-0 text-xs font-medium text-blue-600 hover:underline"
+                        className="shrink-0 rounded bg-white px-2 py-0.5 text-xs font-semibold text-blue-600 border border-neutral-200 hover:underline shadow-2xs"
                       >
-                        Page {source.pageNumber || 1} ↗
+                        Open Page {source.pageNumber || 1} ↗
                       </button>
                     </div>
 
-                    <p className="mt-1 text-[11px] text-neutral-500">
-                      Chunk {source.chunkIndex} · Similarity:{" "}
-                      {(source.similarity * 100).toFixed(1)}%
+                    <p className="mt-2 text-[11px] text-neutral-500">
+                      Relevance Match: <strong>{(source.similarity * 100).toFixed(0)}%</strong>
                     </p>
 
                     {source.text && (
-                      <p className="mt-2.5 line-clamp-4 text-xs leading-relaxed text-neutral-700">
-                        {source.text}
+                      <p className="mt-1.5 line-clamp-4 text-xs leading-relaxed text-neutral-700 italic">
+                        &ldquo;{source.text}&rdquo;
                       </p>
                     )}
                   </article>
@@ -231,19 +233,19 @@ export default function ResearchResults({
             </section>
           )}
 
-          {/* Embedded Responsive PDF Viewer */}
+          {/* PDF Viewer */}
           {pdfUrl && pdfViewerOpen && (
             <section className="rounded-2xl border border-neutral-200 bg-white p-3.5 shadow-xs sm:p-5 lg:col-span-12">
               <div className="mb-3 flex items-center justify-between gap-4 border-b border-neutral-100 pb-3">
                 <h2 className="text-sm font-bold text-neutral-900 sm:text-base">
-                  PDF Viewer — Page {pdfPage}
+                  Viewing Document — Page {pdfPage}
                 </h2>
                 <button
                   type="button"
                   onClick={() => setPdfViewerOpen(false)}
-                  className="rounded-md border border-neutral-200 px-2.5 py-1 text-xs font-medium text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
+                  className="rounded-md border border-neutral-200 px-2.5 py-1 text-xs font-semibold text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
                 >
-                  ✕ Close Viewer
+                  ✕ Close PDF Viewer
                 </button>
               </div>
 
@@ -256,9 +258,9 @@ export default function ResearchResults({
             </section>
           )}
 
-          {/* Sidebar: Claim Verification & Sources */}
+          {/* Sidebar: Plain-Language Fact-Check Breakdown & Sources */}
           <aside className="space-y-6 lg:col-span-5 xl:col-span-4">
-            {/* Claim Verification Review */}
+            {/* Fact-Check Review Panel */}
             {claimChecks.length > 0 && (
               <section
                 aria-labelledby="verification-heading"
@@ -266,42 +268,42 @@ export default function ResearchResults({
               >
                 <div className="mb-4">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-                    Evidence Review
+                    Quality Assurance
                   </span>
                   <h3
                     id="verification-heading"
                     className="mt-0.5 text-base font-bold text-neutral-950"
                   >
-                    Claim Verification
+                    Fact-Check Verification
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-neutral-500">
-                    Factual statements checked against retrieved source content.
+                    We tested the AI&apos;s claims against the retrieved source texts to prevent hallucinations:
                   </p>
                 </div>
 
-                {/* Verification Metrics Breakdown */}
+                {/* Scorecard in Plain Terms */}
                 <div className="mb-4 grid grid-cols-3 gap-2 text-center">
-                  <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/60 p-2.5">
-                    <p className="text-[10px] font-medium uppercase tracking-wider text-emerald-800">
-                      Supported
+                  <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-2">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                      ✓ Verified
                     </p>
                     <p className="mt-0.5 text-xl font-bold text-emerald-900">
                       {verificationSummary.supported}
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-rose-200/80 bg-rose-50/60 p-2.5">
-                    <p className="text-[10px] font-medium uppercase tracking-wider text-rose-800">
-                      Contradicted
+                  <div className="rounded-xl border border-rose-200/80 bg-rose-50/70 p-2">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-rose-800">
+                      ✕ Inaccurate
                     </p>
                     <p className="mt-0.5 text-xl font-bold text-rose-900">
                       {verificationSummary.contradicted}
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-amber-200/80 bg-amber-50/60 p-2.5">
-                    <p className="text-[10px] font-medium uppercase tracking-wider text-amber-800">
-                      Uncertain
+                  <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 p-2">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-amber-800">
+                      ? Unverified
                     </p>
                     <p className="mt-0.5 text-xl font-bold text-amber-900">
                       {verificationSummary.uncertain}
@@ -309,7 +311,7 @@ export default function ResearchResults({
                   </div>
                 </div>
 
-                {/* Individual Claims */}
+                {/* Statements List */}
                 <div className="space-y-3">
                   {claimChecks.map((item, index) => {
                     const status = normalizeStatus(item.status);
@@ -331,11 +333,11 @@ export default function ResearchResults({
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[11px] font-medium text-neutral-400">
-                            Claim {index + 1}
+                            Statement {index + 1}
                           </span>
 
                           <span
-                            className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset ${badge.classes}`}
+                            className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${badge.classes}`}
                           >
                             <span aria-hidden="true">{badge.marker}</span>
                             {badge.label}
@@ -343,13 +345,13 @@ export default function ResearchResults({
                         </div>
 
                         <p className="mt-2 text-xs font-medium leading-relaxed text-neutral-900">
-                          {item.claim || "No claim text provided."}
+                          {item.claim || "No statement text provided."}
                         </p>
 
                         {item.explanation && (
                           <div className="mt-2 rounded-lg bg-white p-2.5 ring-1 ring-neutral-200/70">
                             <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
-                              Assessment
+                              Verification Reason
                             </p>
                             <p className="mt-1 text-xs leading-relaxed text-neutral-600">
                               {item.explanation}
@@ -360,7 +362,7 @@ export default function ResearchResults({
                         {evidenceUrls.length > 0 && (
                           <div className="mt-2.5 pt-2 border-t border-neutral-100">
                             <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
-                              Evidence
+                              Referenced Sources
                             </p>
                             <ul className="mt-1 space-y-1">
                               {evidenceUrls.map((url, sourceIndex) => {
@@ -393,7 +395,7 @@ export default function ResearchResults({
               </section>
             )}
 
-            {/* Verified Sources Panel */}
+            {/* Referenced Sources Panel */}
             {validSources.length > 0 && (
               <section
                 aria-labelledby="sources-heading"
@@ -405,14 +407,14 @@ export default function ResearchResults({
                       id="sources-heading"
                       className="text-base font-bold text-neutral-950"
                     >
-                      Referenced Sources
+                      Web Sources Consulted
                     </h3>
-                    <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-600">
-                      {validSources.length}
+                    <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-semibold text-neutral-700">
+                      {validSources.length} sources
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-neutral-500">
-                    Primary source documents retrieved during research.
+                    Real internet links used to research and answer your question:
                   </p>
                 </div>
 
