@@ -1,5 +1,5 @@
-const SHELL_CACHE = "researchpilot-shell-v1";
-const STATIC_CACHE = "researchpilot-static-v1";
+const SHELL_CACHE = "papertrail-shell-v2";
+const STATIC_CACHE = "papertrail-static-v2";
 const STATIC_ASSETS = [
   "/manifest.webmanifest",
   "/icons/icon-192.png",
@@ -25,7 +25,7 @@ self.addEventListener("activate", (event) => {
         cacheNames
           .filter(
             (name) =>
-              name.startsWith("researchpilot-") &&
+              (name.startsWith("researchpilot-") || name.startsWith("papertrail-")) &&
               name !== SHELL_CACHE &&
               name !== STATIC_CACHE,
           )

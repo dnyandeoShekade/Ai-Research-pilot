@@ -1,0 +1,572 @@
+[
+  {
+    "name": "attention",
+    "arxiv": "1706.03762",
+    "cases": [
+      {
+        "question": "How much BLEU did the single model reach on English to French?",
+        "page": 1,
+        "anchor": "41.8"
+      },
+      {
+        "question": "What head count is used for parallel attention?",
+        "page": 5,
+        "anchor": "parallel attention layers"
+      },
+      {
+        "question": "Why is attention scaled for large key dimensions?",
+        "page": 4,
+        "anchor": "softmax function"
+      },
+      {
+        "question": "Which wave functions encode position?",
+        "page": 6,
+        "anchor": "sine and cosine"
+      },
+      {
+        "question": "How many tokens are in the English source side of a training batch?",
+        "page": 7,
+        "anchor": "source tokens"
+      },
+      {
+        "question": "How long does the base model train in steps?",
+        "page": 7,
+        "anchor": "100,000 steps"
+      },
+      {
+        "question": "Which method offsets overconfidence by smoothing targets?",
+        "page": 8,
+        "anchor": "label smoothing"
+      },
+      {
+        "question": "Which parsing benchmark is used for generalization?",
+        "page": 9,
+        "anchor": "Penn Treebank"
+      },
+      {
+        "question": "How much H100 electricity did the base Transformer consume in euros?",
+        "page": null,
+        "negative": "near-topic"
+      },
+      {
+        "question": "Which ocean lies west of Peru?",
+        "page": null,
+        "negative": "unrelated"
+      }
+    ],
+    "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+  },
+  {
+    "name": "bert",
+    "arxiv": "1810.04805",
+    "cases": [
+      {
+        "question": "What do the initials BERT stand for?",
+        "page": 1,
+        "anchor": "bidirectional encoder representations"
+      },
+      {
+        "question": "What vocabulary size does the WordPiece tokenizer use?",
+        "page": 4,
+        "anchor": "30,000"
+      },
+      {
+        "question": "Which proportion of masked tokens is replaced by random words?",
+        "page": 4,
+        "anchor": "random token"
+      },
+      {
+        "question": "Which corpora were used for pre-training?",
+        "page": 5,
+        "anchor": "BooksCorpus"
+      },
+      {
+        "question": "How many Cloud TPUs train the larger model?",
+        "page": 13,
+        "anchor": "TPUs"
+      },
+      {
+        "question": "What happens when the next sentence objective is removed?",
+        "page": 8,
+        "anchor": "No NSP"
+      },
+      {
+        "question": "Which dataset requires predicting whether two questions are equivalent?",
+        "page": 14,
+        "anchor": "Quora"
+      },
+      {
+        "question": "What is the learning rate chosen for SQuAD fine tuning?",
+        "page": 7,
+        "anchor": "learning rate"
+      },
+      {
+        "question": "Which iPhone 15 latency was measured for BERT?",
+        "page": null,
+        "negative": "near-topic"
+      },
+      {
+        "question": "What is the capital of Finland?",
+        "page": null,
+        "negative": "unrelated"
+      }
+    ],
+    "sha256": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+  },
+  {
+    "name": "rag",
+    "arxiv": "2005.11401",
+    "cases": [
+      {
+        "question": "Which document collection acts as non-parametric memory?",
+        "page": 1,
+        "anchor": "Wikipedia"
+      },
+      {
+        "question": "How does RAG-Token differ in choosing documents for words?",
+        "page": 3,
+        "anchor": "different latent document"
+      },
+      {
+        "question": "Which BART version is used as the generator?",
+        "page": 3,
+        "anchor": "BART-large"
+      },
+      {
+        "question": "Which snapshot date was used for Wikipedia?",
+        "page": 4,
+        "anchor": "December 2018"
+      },
+      {
+        "question": "What library indexes the passages for nearest neighbor search?",
+        "page": 4,
+        "anchor": "FAISS"
+      },
+      {
+        "question": "What quiz show is used for question generation?",
+        "page": 5,
+        "anchor": "Jeopardy"
+      },
+      {
+        "question": "Which dataset is used for fact verification?",
+        "page": 5,
+        "anchor": "FEVER"
+      },
+      {
+        "question": "How does changing the index update world knowledge?",
+        "page": 7,
+        "anchor": "hot-swapping"
+      },
+      {
+        "question": "How much did the RAG index cost per month on Azure in 2026?",
+        "page": null,
+        "negative": "near-topic"
+      },
+      {
+        "question": "Who won the 2022 football World Cup?",
+        "page": null,
+        "negative": "unrelated"
+      }
+    ],
+    "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233"
+  },
+  {
+    "name": "dpr",
+    "arxiv": "2004.04906",
+    "cases": [
+      {
+        "question": "How many points did retrieval improve over BM25 in the abstract?",
+        "page": 1,
+        "anchor": "absolute"
+      },
+      {
+        "question": "What vector size is used for each passage?",
+        "page": 3,
+        "anchor": "768"
+      },
+      {
+        "question": "How is question passage similarity computed?",
+        "page": 3,
+        "anchor": "dot product"
+      },
+      {
+        "question": "How are in-batch negatives formed?",
+        "page": 4,
+        "anchor": "in-batch negatives"
+      },
+      {
+        "question": "How many words go into a passage?",
+        "page": 4,
+        "anchor": "100 words"
+      },
+      {
+        "question": "Which question answering datasets use trivia questions?",
+        "page": 5,
+        "anchor": "TriviaQA"
+      },
+      {
+        "question": "What indexing library supports similarity search?",
+        "page": 7,
+        "anchor": "FAISS"
+      },
+      {
+        "question": "How many GPUs were used to encode the passage collection?",
+        "page": 7,
+        "anchor": "GPUs"
+      },
+      {
+        "question": "What is the DPR search latency on an Apple M4 laptop?",
+        "page": null,
+        "negative": "near-topic"
+      },
+      {
+        "question": "Who wrote the novel Middlemarch?",
+        "page": null,
+        "negative": "unrelated"
+      }
+    ],
+    "sha256": "3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f"
+  },
+  {
+    "name": "sbert",
+    "arxiv": "1908.10084",
+    "cases": [
+      {
+        "question": "How many pair comparisons are needed for ten thousand sentences?",
+        "page": 1,
+        "anchor": "50 million"
+      },
+      {
+        "question": "Which network architectures allow sentence embeddings?",
+        "page": 3,
+        "anchor": "siamese"
+      },
+      {
+        "question": "Which pooling strategies are compared?",
+        "page": 3,
+        "anchor": "pooling"
+      },
+      {
+        "question": "What training data is combined with SNLI?",
+        "page": 4,
+        "anchor": "MultiNLI"
+      },
+      {
+        "question": "How are similarity scores evaluated with rank correlation?",
+        "page": 5,
+        "anchor": "Spearman"
+      },
+      {
+        "question": "Which evaluation includes Wikipedia sections?",
+        "page": 6,
+        "anchor": "Wikipedia"
+      },
+      {
+        "question": "How does the paper measure computation speed?",
+        "page": 8,
+        "anchor": "computation"
+      },
+      {
+        "question": "How does the concatenation strategy affect performance?",
+        "page": 7,
+        "anchor": "concatenation"
+      },
+      {
+        "question": "What was the sentence embedding speed on a Pixel 9?",
+        "page": null,
+        "negative": "near-topic"
+      },
+      {
+        "question": "When was the Sydney Opera House opened?",
+        "page": null,
+        "negative": "unrelated"
+      }
+    ],
+    "sha256": "92366d22fc0521350d6cbe0ad72bcee754f90e88181d7b4a8e2adb1e7e594fec"
+  },
+  {
+    "name": "lora",
+    "arxiv": "2106.09685",
+    "cases": [
+      {
+        "question": "What does LoRA stand for?",
+        "page": 1,
+        "anchor": "low-rank adaptation"
+      },
+      {
+        "question": "How much GPU memory reduction is reported for GPT-3 in the abstract?",
+        "page": 1,
+        "anchor": "GPU memory"
+      },
+      {
+        "question": "Which methods add inference latency?",
+        "page": 3,
+        "anchor": "adapter layers"
+      },
+      {
+        "question": "What is initialized to zero in the low-rank pair?",
+        "page": 4,
+        "anchor": "zero"
+      },
+      {
+        "question": "Which attention matrices are targeted?",
+        "page": 5,
+        "anchor": "query"
+      },
+      {
+        "question": "Which benchmark tests natural language generation with GPT-2?",
+        "page": 7,
+        "anchor": "E2E"
+      },
+      {
+        "question": "How does rank affect the result?",
+        "page": 10,
+        "anchor": "rank"
+      },
+      {
+        "question": "How are subspaces compared across ranks?",
+        "page": 11,
+        "anchor": "Grassmann"
+      },
+      {
+        "question": "What rank performed best for adapting Llama 3.1 in this experiment?",
+        "page": null,
+        "negative": "near-topic"
+      },
+      {
+        "question": "Which country hosted the 2016 Summer Olympics?",
+        "page": null,
+        "negative": "unrelated"
+      }
+    ],
+    "sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a"
+  },
+  {
+    "name": "vit",
+    "arxiv": "2010.11929",
+    "cases": [
+      {
+        "question": "How are images converted into a transformer input sequence?",
+        "page": 3,
+        "anchor": "patches"
+      },
+      {
+        "question": "What token is used for classification?",
+        "page": 3,
+        "anchor": "class token"
+      },
+      {
+        "question": "Which position embedding is added to patch embeddings?",
+        "page": 3,
+        "anchor": "position embeddings"
+      },
+      {
+        "question": "How large is the JFT pretraining dataset?",
+        "page": 2,
+        "anchor": "JFT"
+      },
+      {
+        "question": "What optimizer is used in pre-training?",
+        "page": 5,
+        "anchor": "Adam"
+      },
+      {
+        "question": "How are positional embeddings adapted for higher resolution?",
+        "page": 4,
+        "anchor": "interpolation"
+      },
+      {
+        "question": "What do attention distances tell us about spatial context?",
+        "page": 8,
+        "anchor": "attention distance"
+      },
+      {
+        "question": "Which ResNet variants serve as baselines?",
+        "page": 5,
+        "anchor": "BiT"
+      },
+      {
+        "question": "What was the ViT test accuracy on images from the James Webb telescope in 2025?",
+        "page": null,
+        "negative": "near-topic"
+      },
+      {
+        "question": "How many moons did Saturn have in 2025?",
+        "page": null,
+        "negative": "unrelated"
+      }
+    ],
+    "sha256": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6"
+  },
+  {
+    "name": "resnet",
+    "arxiv": "1512.03385",
+    "cases": [
+      {
+        "question": "What depth of residual network is highlighted in the abstract?",
+        "page": 1,
+        "anchor": "152"
+      },
+      {
+        "question": "What happens when additional layers increase training error?",
+        "page": 1,
+        "anchor": "degradation"
+      },
+      {
+        "question": "How is the residual mapping defined?",
+        "page": 2,
+        "anchor": "residual mapping"
+      },
+      {
+        "question": "What are shortcuts when input and output have equal dimensions?",
+        "page": 4,
+        "anchor": "identity shortcuts"
+      },
+      {
+        "question": "What size image crops are sampled?",
+        "page": 4,
+        "anchor": "224"
+      },
+      {
+        "question": "How is the learning rate reduced for ImageNet?",
+        "page": 4,
+        "anchor": "learning rate"
+      },
+      {
+        "question": "What layers are used in a bottleneck block?",
+        "page": 6,
+        "anchor": "bottleneck"
+      },
+      {
+        "question": "What happens with over a thousand layers on CIFAR?",
+        "page": 8,
+        "anchor": "1202"
+      },
+      {
+        "question": "Which residual network was deployed on the iPhone 16 Pro?",
+        "page": null,
+        "negative": "near-topic"
+      },
+      {
+        "question": "What currency is used in Thailand?",
+        "page": null,
+        "negative": "unrelated"
+      }
+    ],
+    "sha256": "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a"
+  },
+  {
+    "name": "adam",
+    "arxiv": "1412.6980",
+    "cases": [
+      {
+        "question": "What does the name Adam refer to?",
+        "page": 1,
+        "anchor": "adaptive moment"
+      },
+      {
+        "question": "What are the recommended default hyperparameters?",
+        "page": 2,
+        "anchor": "default"
+      },
+      {
+        "question": "How are moving averages corrected for their initial bias?",
+        "page": 2,
+        "anchor": "bias correction"
+      },
+      {
+        "question": "How is the step size bounded?",
+        "page": 3,
+        "anchor": "step size"
+      },
+      {
+        "question": "What is the regret bound used to analyze convergence?",
+        "page": 4,
+        "anchor": "regret"
+      },
+      {
+        "question": "What norm is AdaMax based on?",
+        "page": 9,
+        "anchor": "AdaMax"
+      },
+      {
+        "question": "Which handwritten digit dataset was used?",
+        "page": 6,
+        "anchor": "MNIST"
+      },
+      {
+        "question": "What architecture was used in the CIFAR-10 experiment?",
+        "page": 7,
+        "anchor": "convolutional"
+      },
+      {
+        "question": "What is the recommended Adam learning rate for GPT-4o fine tuning?",
+        "page": null,
+        "negative": "near-topic"
+      },
+      {
+        "question": "Where is Mount Kilimanjaro located?",
+        "page": null,
+        "negative": "unrelated"
+      }
+    ],
+    "sha256": "eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31"
+  },
+  {
+    "name": "dropout",
+    "arxiv": "1207.0580",
+    "cases": [
+      {
+        "question": "What issue is reduced by randomly omitting feature detectors?",
+        "page": 1,
+        "anchor": "co-adaptation"
+      },
+      {
+        "question": "How are hidden units randomly removed?",
+        "page": 2,
+        "anchor": "hidden units"
+      },
+      {
+        "question": "What happens to weights during testing?",
+        "page": 2,
+        "anchor": "weights"
+      },
+      {
+        "question": "Which dataset contains handwritten digits?",
+        "page": 2,
+        "anchor": "MNIST"
+      },
+      {
+        "question": "Which speech recognition dataset is evaluated?",
+        "page": 4,
+        "anchor": "TIMIT"
+      },
+      {
+        "question": "Which object recognition dataset contains ten classes?",
+        "page": 5,
+        "anchor": "CIFAR"
+      },
+      {
+        "question": "How many digit images are used for training in the MNIST appendix?",
+        "page": 8,
+        "anchor": "training"
+      },
+      {
+        "question": "What biological analogy explains the method?",
+        "page": 6,
+        "anchor": "evolution"
+      },
+      {
+        "question": "How did dropout change the classification accuracy of GPT-4V?",
+        "page": null,
+        "negative": "near-topic"
+      },
+      {
+        "question": "Which airline operates flight EK501?",
+        "page": null,
+        "negative": "unrelated"
+      }
+    ],
+    "sha256": "997046169952532654f9ab620d511ed4e49eb30018893b7de144fdb485030358"
+  }
+]

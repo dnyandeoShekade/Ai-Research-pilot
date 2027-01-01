@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ScanSearch, Plus } from "lucide-react";
 import Link from "next/link";
 import ResearchForm from "../components/ResearchForm";
-import ResearchResults from "../components/ResearchResults";
+import dynamic from "next/dynamic";
 import PwaInstallButton from "../components/PwaInstallButton";
+
+// Load answer formatting only when there are results to show.
+const ResearchResults = dynamic(() => import("../components/ResearchResults"));
 
 const statusConfig = {
   supported: {
@@ -25,6 +29,9 @@ const statusConfig = {
 };
 
 function normalizeStatus(status) {
+  // "123 456" and "123-456" are the same phone number.
+  // Similarly, "Insufficient Evidence" and "INSUFFICIENT-EVIDENCE" both become
+  // "insufficient_evidence" so statusConfig can find the right label and color.
   return String(status || "")
     .toLowerCase()
     .replace(/[\s-]+/g, "_");
@@ -41,22 +48,23 @@ function isValidHttpUrl(value) {
 }
 
 export default function Home() {
-  const [question, setQuestion] = useState("");
-  const [answer, setAnswer] = useState("");
-  const [provider, setProvider] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [sources, setSources] = useState([]);
-  const [claimChecks, setClaimChecks] = useState([]);
-  const [copyMessage, setCopyMessage] = useState("");
-  const [mode, setMode] = useState("web");
-  const [selectedFile, setSelectedFile] = useState(null);
-  const [pdfUrl, setPdfUrl] = useState(null);
-  const [pdfPage, setPdfPage] = useState(1);
-  const [pdfViewerOpen, setPdfViewerOpen] = useState(false);
-  const [documentId, setDocumentId] = useState("");
-  const [uploadLoading, setUploadLoading] = useState(false);
-  const [documentSources, setDocumentSources] = useState([]);
+  const [question, setQuestion] = useState(""); // Keeps the question as the user types it.
+  const [answer, setAnswer] = useState(""); // Holds the answer to show when the search finishes.
+  const [provider, setProvider] = useState(""); // Shows which AI service gave the answer.
+  const [loading, setLoading] = useState(false); // Shows a spinner while we wait for the answer.
+  const [error, setError] = useState(""); // Shows what went wrong if a request fails.
+  const [sources, setSources] = useState([]); // Lists the web pages used to answer the question.
+  const [claimChecks, setClaimChecks] = useState([]); // Shows whether the evidence supports each claim.
+  const [copyMessage, setCopyMessage] = useState(""); // Tells the user if copying the answer worked.
+  const [tools, setTools] = useState([]); // Lists the tools the agent used to find the answer.
+  const [mode, setMode] = useState("web"); // Chooses how to answer: Web, PDF, or Agent.
+  const [selectedFile, setSelectedFile] = useState(null); // Keeps the PDF the user picks before uploading.
+  const [pdfUrl, setPdfUrl] = useState(null); // Lets the browser preview the selected PDF.
+  const [pdfPage, setPdfPage] = useState(1); // Opens the right page when the user clicks a PDF source.
+  const [pdfViewerOpen, setPdfViewerOpen] = useState(false); // Shows or hides the PDF preview.
+  const [documentId, setDocumentId] = useState(""); // Tells the backend which PDF to use for the next question.
+  const [uploadLoading, setUploadLoading] = useState(false); // Shows progress while the PDF is being processed.
+  const [documentSources, setDocumentSources] = useState([]); // Shows which PDF passages the answer came from.
 
   useEffect(() => {
     if (!pdfUrl) return;
@@ -67,6 +75,7 @@ export default function Home() {
     if (loading || uploadLoading) return;
 
     if (mode !== nextMode) {
+      setTools([]);
       setAnswer("");
       setProvider("");
       setSources([]);
@@ -82,7 +91,14 @@ export default function Home() {
   async function handleResearch(event) {
     event.preventDefault();
 
-    if (!question.trim() || loading) return;
+    if (!question.trim() || loading || uploadLoading) return;
+    const agent = mode === "agent";
+    if (agent && selectedFile && !documentId) {
+      setError("Process the selected PDF or clear it first.");
+      return;
+    }
+    setTools([]);
+    setDocumentSources([]);
 
     setLoading(true);
     setAnswer("");
@@ -93,13 +109,14 @@ export default function Home() {
     setCopyMessage("");
 
     try {
-      const response = await fetch(`${API_URL}/api/research`, {
+      const response = await fetch(`${API_URL}/api/${agent ? "agent" : "research"}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
           question: question.trim(),
+          ...(agent && documentId ? { documentId } : {}),
         }),
       });
 
@@ -117,7 +134,13 @@ export default function Home() {
 
       setAnswer(data.answer);
       setProvider(data.provider || "AI");
-      setSources(Array.isArray(data.sources) ? data.sources : []);
+      const links = agent ? data.webReferences : data.sources;
+      setSources(Array.isArray(links) ? links : []);
+      if (agent) {
+        setTools(Array.isArray(data.toolsUsed) ? data.toolsUsed : []);
+        setDocumentSources(data.documentReferences ?? []);
+        if (data.incomplete) setError("Tool limit reached. Try a narrower question.");
+      }
       setClaimChecks(Array.isArray(data.claimChecks) ? data.claimChecks : []);
     } catch (err) {
       setError(err.message || "Unable to connect to the backend.");
@@ -165,8 +188,7 @@ export default function Home() {
   async function handleAskDocument(event) {
     event.preventDefault();
 
-    if (!question.trim() || loading) return;
-
+    if (!question.trim() || loading || uploadLoading) return;
     if (!documentId) {
       setError("Please upload and process a PDF document first.");
       return;
@@ -254,40 +276,19 @@ export default function Home() {
   );
 
   return (
-    <main className="relative min-h-screen bg-[#fafaf9] text-neutral-900 antialiased">
-      {/* Editorial Header */}
-      <header className="sticky top-0 z-20 border-b border-neutral-200/80 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-          <Link href="/" className="group flex items-center gap-2.5">
-            {/* Clean Monogram Brand Mark */}
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-900 text-xs font-bold tracking-tight text-white shadow-2xs transition group-hover:bg-neutral-800">
-              RP
-            </div>
-
-            <div>
-              <h1 className="text-sm font-bold tracking-tight text-neutral-900">
-                ResearchPilot
-              </h1>
-              <p className="text-[10px] text-neutral-500">
-                Editorial research workspace
-              </p>
-            </div>
-          </Link>
-
-          <div className="flex items-center gap-2.5">
-            <div className="hidden items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-[11px] font-medium text-neutral-600 sm:flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-              Engine Online
-            </div>
-            <PwaInstallButton />
+    <main className="pilot">
+      <header className="mast">
+        <div>
+          <Link href="/"><ScanSearch className="logo" size={30} strokeWidth={2.2}/>PaperTrail</Link>
+          <div className="flex items-center gap-3"><PwaInstallButton/>
+            <button type="button" className="new flex items-center gap-1 text-sm text-blue-800" disabled={loading||uploadLoading} onClick={()=>window.location.reload()}><Plus size={16}/>New search</button>
           </div>
         </div>
       </header>
-
       {/* Main Workspace Viewport */}
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
         {/* Research Question & Mode Form */}
-        <ResearchForm
+        <ResearchForm hasResult={Boolean(answer)}
           question={question}
           setQuestion={setQuestion}
           mode={mode}
@@ -297,7 +298,14 @@ export default function Home() {
           loading={loading}
           uploadLoading={uploadLoading}
           selectedFile={selectedFile}
-          setSelectedFile={setSelectedFile}
+          setSelectedFile={(file) => {
+            setSelectedFile(file);
+            setDocumentId("");
+            setDocumentSources([]);
+            setAnswer("");
+            setSources([]);
+            setTools([]);
+          }}
           setPdfUrl={setPdfUrl}
           setPdfPage={setPdfPage}
           setPdfViewerOpen={setPdfViewerOpen}
@@ -306,6 +314,12 @@ export default function Home() {
           handleUpload={handleUpload}
         />
 
+        {mode === "agent" && answer && (
+          <div role="status" className="mx-auto mt-5 max-w-3xl rounded-xl bg-indigo-50 px-4 py-3 text-sm text-indigo-900">
+            <strong>Agent activity: </strong>
+            {tools.length ? tools.map(t => t === "web_search" ? "Web search" : t === "document_search" ? "PDF search" : t).join(" → ") : "Direct answer (no tools)"}
+          </div>
+        )}
         {/* Error Alert Box */}
         {error && (
           <div
@@ -347,7 +361,8 @@ export default function Home() {
         )}
 
         {/* Research Synthesis & Evidence Output */}
-        <ResearchResults
+        {(answer || claimChecks.length > 0 || validSources.length > 0 || pdfUrl || (mode !== "web" && documentSources.length > 0)) && (
+          <ResearchResults
           answer={answer}
           provider={provider}
           claimChecks={claimChecks}
@@ -367,11 +382,8 @@ export default function Home() {
           statusConfig={statusConfig}
           isValidHttpUrl={isValidHttpUrl}
         />
+        )}
 
-        {/* Minimal Editorial Footer */}
-        <footer className="mt-16 border-t border-neutral-200/80 pt-6 text-center text-xs text-neutral-400">
-          ResearchPilot · Evidence-based research intelligence
-        </footer>
       </div>
     </main>
   );

@@ -1,0 +1,7 @@
+
+.env*
+*.db*
+*.sqlite*
+.venv
+.git
+__pycache__

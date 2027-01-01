@@ -1,0 +1,2066 @@
+{
+  "summary": {
+    "vector": {
+      "positives": 80,
+      "hits": 45,
+      "hit@4": 0.5625,
+      "MRR@4": 0.40625,
+      "near-topic": {
+        "total": 10,
+        "empty": 5
+      },
+      "unrelated": {
+        "total": 10,
+        "empty": 10
+      }
+    },
+    "hybrid": {
+      "positives": 80,
+      "hits": 44,
+      "hit@4": 0.55,
+      "MRR@4": 0.45312,
+      "near-topic": {
+        "total": 10,
+        "empty": 5
+      },
+      "unrelated": {
+        "total": 10,
+        "empty": 10
+      }
+    }
+  },
+  "k": 4,
+  "threshold": 0.4,
+  "pool_limit": 40,
+  "sources": {
+    "attention": "https://arxiv.org/pdf/1706.03762",
+    "bert": "https://arxiv.org/pdf/1810.04805",
+    "rag": "https://arxiv.org/pdf/2005.11401",
+    "dpr": "https://arxiv.org/pdf/2004.04906",
+    "sbert": "https://arxiv.org/pdf/1908.10084",
+    "lora": "https://arxiv.org/pdf/2106.09685",
+    "vit": "https://arxiv.org/pdf/2010.11929",
+    "resnet": "https://arxiv.org/pdf/1512.03385",
+    "adam": "https://arxiv.org/pdf/1412.6980",
+    "dropout": "https://arxiv.org/pdf/1207.0580"
+  },
+  "labels_sha256": "43c87bfdb3593a7451b550e0eb1b7e8454feaf831b10df14d0f2cd6b8d0ad243",
+  "model_sha256": {
+    "model.onnx": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+    "tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+  },
+  "packages": {
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3",
+    "pypdf": "7.2.0"
+  },
+  "cases": [
+    {
+      "paper": "attention",
+      "question": "How much BLEU did the single model reach on English to French?",
+      "page": 1,
+      "anchor": "41.8",
+      "vector": {
+        "pages": [
+          8,
+          8,
+          8
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          8,
+          8,
+          8
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "attention",
+      "question": "What head count is used for parallel attention?",
+      "page": 5,
+      "anchor": "parallel attention layers",
+      "vector": {
+        "pages": [
+          5,
+          3,
+          5,
+          4
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          5,
+          4,
+          3,
+          13
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "attention",
+      "question": "Why is attention scaled for large key dimensions?",
+      "page": 4,
+      "anchor": "softmax function",
+      "vector": {
+        "pages": [
+          3,
+          4,
+          4,
+          3
+        ],
+        "rank": 2
+      },
+      "hybrid": {
+        "pages": [
+          4,
+          4,
+          9,
+          4
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "attention",
+      "question": "Which wave functions encode position?",
+      "page": 6,
+      "anchor": "sine and cosine",
+      "vector": {
+        "pages": [
+          6,
+          5,
+          6
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          6,
+          5,
+          6
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "attention",
+      "question": "How many tokens are in the English source side of a training batch?",
+      "page": 7,
+      "anchor": "source tokens",
+      "vector": {
+        "pages": [
+          7,
+          9,
+          1
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          7,
+          9,
+          1
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "attention",
+      "question": "How long does the base model train in steps?",
+      "page": 7,
+      "anchor": "100,000 steps",
+      "vector": {
+        "pages": [
+          7
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          7
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "attention",
+      "question": "Which method offsets overconfidence by smoothing targets?",
+      "page": 8,
+      "anchor": "label smoothing",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "attention",
+      "question": "Which parsing benchmark is used for generalization?",
+      "page": 9,
+      "anchor": "Penn Treebank",
+      "vector": {
+        "pages": [
+          12,
+          12,
+          10,
+          1
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          12,
+          1,
+          10,
+          12
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "attention",
+      "question": "How much H100 electricity did the base Transformer consume in euros?",
+      "page": null,
+      "negative": "near-topic",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "attention",
+      "question": "Which ocean lies west of Peru?",
+      "page": null,
+      "negative": "unrelated",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "bert",
+      "question": "What do the initials BERT stand for?",
+      "page": 1,
+      "anchor": "bidirectional encoder representations",
+      "vector": {
+        "pages": [
+          4,
+          3,
+          3,
+          4
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          3,
+          4,
+          3,
+          4
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "bert",
+      "question": "What vocabulary size does the WordPiece tokenizer use?",
+      "page": 4,
+      "anchor": "30,000",
+      "vector": {
+        "pages": [
+          13,
+          4,
+          12,
+          11
+        ],
+        "rank": 2
+      },
+      "hybrid": {
+        "pages": [
+          13,
+          4,
+          12,
+          4
+        ],
+        "rank": 2
+      }
+    },
+    {
+      "paper": "bert",
+      "question": "Which proportion of masked tokens is replaced by random words?",
+      "page": 4,
+      "anchor": "random token",
+      "vector": {
+        "pages": [
+          12,
+          12,
+          13,
+          4
+        ],
+        "rank": 4
+      },
+      "hybrid": {
+        "pages": [
+          12,
+          12,
+          4,
+          13
+        ],
+        "rank": 3
+      }
+    },
+    {
+      "paper": "bert",
+      "question": "Which corpora were used for pre-training?",
+      "page": 5,
+      "anchor": "BooksCorpus",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "bert",
+      "question": "How many Cloud TPUs train the larger model?",
+      "page": 13,
+      "anchor": "TPUs",
+      "vector": {
+        "pages": [
+          13,
+          13
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          13,
+          13
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "bert",
+      "question": "What happens when the next sentence objective is removed?",
+      "page": 8,
+      "anchor": "No NSP",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "bert",
+      "question": "Which dataset requires predicting whether two questions are equivalent?",
+      "page": 14,
+      "anchor": "Quora",
+      "vector": {
+        "pages": [
+          14,
+          15
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          14,
+          15
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "bert",
+      "question": "What is the learning rate chosen for SQuAD fine tuning?",
+      "page": 7,
+      "anchor": "learning rate",
+      "vector": {
+        "pages": [
+          6,
+          5,
+          7,
+          8
+        ],
+        "rank": 3
+      },
+      "hybrid": {
+        "pages": [
+          6,
+          5,
+          7,
+          8
+        ],
+        "rank": 3
+      }
+    },
+    {
+      "paper": "bert",
+      "question": "Which iPhone 15 latency was measured for BERT?",
+      "page": null,
+      "negative": "near-topic",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "bert",
+      "question": "What is the capital of Finland?",
+      "page": null,
+      "negative": "unrelated",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "rag",
+      "question": "Which document collection acts as non-parametric memory?",
+      "page": 1,
+      "anchor": "Wikipedia",
+      "vector": {
+        "pages": [
+          2,
+          9,
+          19,
+          6
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          2,
+          2,
+          3,
+          19
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "rag",
+      "question": "How does RAG-Token differ in choosing documents for words?",
+      "page": 3,
+      "anchor": "different latent document",
+      "vector": {
+        "pages": [
+          8,
+          3,
+          7,
+          7
+        ],
+        "rank": 2
+      },
+      "hybrid": {
+        "pages": [
+          8,
+          4,
+          3,
+          7
+        ],
+        "rank": 3
+      }
+    },
+    {
+      "paper": "rag",
+      "question": "Which BART version is used as the generator?",
+      "page": 3,
+      "anchor": "BART-large",
+      "vector": {
+        "pages": [
+          3
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          3
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "rag",
+      "question": "Which snapshot date was used for Wikipedia?",
+      "page": 4,
+      "anchor": "December 2018",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "rag",
+      "question": "What library indexes the passages for nearest neighbor search?",
+      "page": 4,
+      "anchor": "FAISS",
+      "vector": {
+        "pages": [
+          19,
+          13,
+          4
+        ],
+        "rank": 3
+      },
+      "hybrid": {
+        "pages": [
+          13,
+          19,
+          4
+        ],
+        "rank": 3
+      }
+    },
+    {
+      "paper": "rag",
+      "question": "What quiz show is used for question generation?",
+      "page": 5,
+      "anchor": "Jeopardy",
+      "vector": {
+        "pages": [
+          13,
+          5,
+          17,
+          15
+        ],
+        "rank": 2
+      },
+      "hybrid": {
+        "pages": [
+          5,
+          18,
+          13,
+          17
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "rag",
+      "question": "Which dataset is used for fact verification?",
+      "page": 5,
+      "anchor": "FEVER",
+      "vector": {
+        "pages": [
+          16
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          16
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "rag",
+      "question": "How does changing the index update world knowledge?",
+      "page": 7,
+      "anchor": "hot-swapping",
+      "vector": {
+        "pages": [
+          7,
+          8
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          7,
+          8
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "rag",
+      "question": "How much did the RAG index cost per month on Azure in 2026?",
+      "page": null,
+      "negative": "near-topic",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "rag",
+      "question": "Who won the 2022 football World Cup?",
+      "page": null,
+      "negative": "unrelated",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "dpr",
+      "question": "How many points did retrieval improve over BM25 in the abstract?",
+      "page": 1,
+      "anchor": "absolute",
+      "vector": {
+        "pages": [
+          5,
+          5,
+          6,
+          12
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          5,
+          6,
+          6,
+          4
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "dpr",
+      "question": "What vector size is used for each passage?",
+      "page": 3,
+      "anchor": "768",
+      "vector": {
+        "pages": [
+          2,
+          8
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          2,
+          8
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "dpr",
+      "question": "How is question passage similarity computed?",
+      "page": 3,
+      "anchor": "dot product",
+      "vector": {
+        "pages": [
+          3,
+          3,
+          8,
+          2
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          3,
+          3,
+          3,
+          4
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "dpr",
+      "question": "How are in-batch negatives formed?",
+      "page": 4,
+      "anchor": "in-batch negatives",
+      "vector": {
+        "pages": [
+          3,
+          3,
+          6
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          3,
+          3,
+          6
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "dpr",
+      "question": "How many words go into a passage?",
+      "page": 4,
+      "anchor": "100 words",
+      "vector": {
+        "pages": [
+          2,
+          8,
+          7
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          2,
+          7,
+          8
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "dpr",
+      "question": "Which question answering datasets use trivia questions?",
+      "page": 5,
+      "anchor": "TriviaQA",
+      "vector": {
+        "pages": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "dpr",
+      "question": "What indexing library supports similarity search?",
+      "page": 7,
+      "anchor": "FAISS",
+      "vector": {
+        "pages": [
+          3,
+          3,
+          7,
+          3
+        ],
+        "rank": 3
+      },
+      "hybrid": {
+        "pages": [
+          3,
+          3,
+          1,
+          3
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "dpr",
+      "question": "How many GPUs were used to encode the passage collection?",
+      "page": 7,
+      "anchor": "GPUs",
+      "vector": {
+        "pages": [
+          2,
+          8,
+          4
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          2,
+          8,
+          4
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "dpr",
+      "question": "What is the DPR search latency on an Apple M4 laptop?",
+      "page": null,
+      "negative": "near-topic",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "dpr",
+      "question": "Who wrote the novel Middlemarch?",
+      "page": null,
+      "negative": "unrelated",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "sbert",
+      "question": "How many pair comparisons are needed for ten thousand sentences?",
+      "page": 1,
+      "anchor": "50 million",
+      "vector": {
+        "pages": [
+          8,
+          1,
+          1,
+          1
+        ],
+        "rank": 2
+      },
+      "hybrid": {
+        "pages": [
+          1,
+          8,
+          1,
+          2
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "sbert",
+      "question": "Which network architectures allow sentence embeddings?",
+      "page": 3,
+      "anchor": "siamese",
+      "vector": {
+        "pages": [
+          2,
+          2,
+          8,
+          3
+        ],
+        "rank": 4
+      },
+      "hybrid": {
+        "pages": [
+          2,
+          3,
+          1,
+          2
+        ],
+        "rank": 2
+      }
+    },
+    {
+      "paper": "sbert",
+      "question": "Which pooling strategies are compared?",
+      "page": 3,
+      "anchor": "pooling",
+      "vector": {
+        "pages": [
+          7
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          7
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "sbert",
+      "question": "What training data is combined with SNLI?",
+      "page": 4,
+      "anchor": "MultiNLI",
+      "vector": {
+        "pages": [
+          2,
+          5,
+          7,
+          7
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          7,
+          5,
+          2,
+          7
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "sbert",
+      "question": "How are similarity scores evaluated with rank correlation?",
+      "page": 5,
+      "anchor": "Spearman",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "sbert",
+      "question": "Which evaluation includes Wikipedia sections?",
+      "page": 6,
+      "anchor": "Wikipedia",
+      "vector": {
+        "pages": [
+          5,
+          6
+        ],
+        "rank": 2
+      },
+      "hybrid": {
+        "pages": [
+          5,
+          6
+        ],
+        "rank": 2
+      }
+    },
+    {
+      "paper": "sbert",
+      "question": "How does the paper measure computation speed?",
+      "page": 8,
+      "anchor": "computation",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "sbert",
+      "question": "How does the concatenation strategy affect performance?",
+      "page": 7,
+      "anchor": "concatenation",
+      "vector": {
+        "pages": [
+          7,
+          8
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          7,
+          8
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "sbert",
+      "question": "What was the sentence embedding speed on a Pixel 9?",
+      "page": null,
+      "negative": "near-topic",
+      "vector": {
+        "pages": [
+          8,
+          8
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          8,
+          8
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "sbert",
+      "question": "When was the Sydney Opera House opened?",
+      "page": null,
+      "negative": "unrelated",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "lora",
+      "question": "What does LoRA stand for?",
+      "page": 1,
+      "anchor": "low-rank adaptation",
+      "vector": {
+        "pages": [
+          4,
+          21
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          4,
+          21
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "lora",
+      "question": "How much GPU memory reduction is reported for GPT-3 in the abstract?",
+      "page": 1,
+      "anchor": "GPU memory",
+      "vector": {
+        "pages": [
+          5,
+          17,
+          1,
+          3
+        ],
+        "rank": 3
+      },
+      "hybrid": {
+        "pages": [
+          5,
+          3,
+          17,
+          5
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "lora",
+      "question": "Which methods add inference latency?",
+      "page": 3,
+      "anchor": "adapter layers",
+      "vector": {
+        "pages": [
+          17,
+          4,
+          3,
+          3
+        ],
+        "rank": 3
+      },
+      "hybrid": {
+        "pages": [
+          4,
+          3,
+          17,
+          3
+        ],
+        "rank": 2
+      }
+    },
+    {
+      "paper": "lora",
+      "question": "What is initialized to zero in the low-rank pair?",
+      "page": 4,
+      "anchor": "zero",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "lora",
+      "question": "Which attention matrices are targeted?",
+      "page": 5,
+      "anchor": "query",
+      "vector": {
+        "pages": [
+          5,
+          2,
+          2,
+          10
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          5,
+          10,
+          2,
+          2
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "lora",
+      "question": "Which benchmark tests natural language generation with GPT-2?",
+      "page": 7,
+      "anchor": "E2E",
+      "vector": {
+        "pages": [
+          5,
+          18,
+          16,
+          26
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          5,
+          18,
+          16,
+          13
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "lora",
+      "question": "How does rank affect the result?",
+      "page": 10,
+      "anchor": "rank",
+      "vector": {
+        "pages": [
+          10,
+          24,
+          26
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          10,
+          24,
+          26
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "lora",
+      "question": "How are subspaces compared across ranks?",
+      "page": 11,
+      "anchor": "Grassmann",
+      "vector": {
+        "pages": [
+          11,
+          22,
+          11,
+          11
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          11,
+          22,
+          11,
+          11
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "lora",
+      "question": "What rank performed best for adapting Llama 3.1 in this experiment?",
+      "page": null,
+      "negative": "near-topic",
+      "vector": {
+        "pages": [
+          10,
+          21,
+          24,
+          23
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          10,
+          24,
+          10,
+          21
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "lora",
+      "question": "Which country hosted the 2016 Summer Olympics?",
+      "page": null,
+      "negative": "unrelated",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "vit",
+      "question": "How are images converted into a transformer input sequence?",
+      "page": 3,
+      "anchor": "patches",
+      "vector": {
+        "pages": [
+          3,
+          8,
+          1,
+          3
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          3,
+          8,
+          4,
+          3
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "vit",
+      "question": "What token is used for classification?",
+      "page": 3,
+      "anchor": "class token",
+      "vector": {
+        "pages": [
+          16,
+          11
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          16,
+          11
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "vit",
+      "question": "Which position embedding is added to patch embeddings?",
+      "page": 3,
+      "anchor": "position embeddings",
+      "vector": {
+        "pages": [
+          4,
+          17,
+          3,
+          18
+        ],
+        "rank": 3
+      },
+      "hybrid": {
+        "pages": [
+          4,
+          3,
+          17,
+          4
+        ],
+        "rank": 2
+      }
+    },
+    {
+      "paper": "vit",
+      "question": "How large is the JFT pretraining dataset?",
+      "page": 2,
+      "anchor": "JFT",
+      "vector": {
+        "pages": [
+          6,
+          5,
+          14,
+          4
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          6,
+          14,
+          5,
+          4
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "vit",
+      "question": "What optimizer is used in pre-training?",
+      "page": 5,
+      "anchor": "Adam",
+      "vector": {
+        "pages": [
+          6,
+          15,
+          9,
+          8
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          15,
+          6,
+          5,
+          9
+        ],
+        "rank": 3
+      }
+    },
+    {
+      "paper": "vit",
+      "question": "How are positional embeddings adapted for higher resolution?",
+      "page": 4,
+      "anchor": "interpolation",
+      "vector": {
+        "pages": [
+          4,
+          17,
+          3,
+          18
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          4,
+          4,
+          17,
+          18
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "vit",
+      "question": "What do attention distances tell us about spatial context?",
+      "page": 8,
+      "anchor": "attention distance",
+      "vector": {
+        "pages": [
+          20,
+          18,
+          8,
+          17
+        ],
+        "rank": 3
+      },
+      "hybrid": {
+        "pages": [
+          8,
+          20,
+          18,
+          17
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "vit",
+      "question": "Which ResNet variants serve as baselines?",
+      "page": 5,
+      "anchor": "BiT",
+      "vector": {
+        "pages": [
+          16,
+          5,
+          7,
+          4
+        ],
+        "rank": 2
+      },
+      "hybrid": {
+        "pages": [
+          7,
+          16,
+          5,
+          15
+        ],
+        "rank": 3
+      }
+    },
+    {
+      "paper": "vit",
+      "question": "What was the ViT test accuracy on images from the James Webb telescope in 2025?",
+      "page": null,
+      "negative": "near-topic",
+      "vector": {
+        "pages": [
+          15,
+          4
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          15,
+          4
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "vit",
+      "question": "How many moons did Saturn have in 2025?",
+      "page": null,
+      "negative": "unrelated",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "resnet",
+      "question": "What depth of residual network is highlighted in the abstract?",
+      "page": 1,
+      "anchor": "152",
+      "vector": {
+        "pages": [
+          3,
+          8,
+          3,
+          1
+        ],
+        "rank": 4
+      },
+      "hybrid": {
+        "pages": [
+          1,
+          3,
+          3,
+          2
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "resnet",
+      "question": "What happens when additional layers increase training error?",
+      "page": 1,
+      "anchor": "degradation",
+      "vector": {
+        "pages": [
+          5,
+          7,
+          4,
+          1
+        ],
+        "rank": 4
+      },
+      "hybrid": {
+        "pages": [
+          1,
+          7,
+          8,
+          1
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "resnet",
+      "question": "How is the residual mapping defined?",
+      "page": 2,
+      "anchor": "residual mapping",
+      "vector": {
+        "pages": [
+          3,
+          3,
+          2,
+          3
+        ],
+        "rank": 3
+      },
+      "hybrid": {
+        "pages": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "rank": 2
+      }
+    },
+    {
+      "paper": "resnet",
+      "question": "What are shortcuts when input and output have equal dimensions?",
+      "page": 4,
+      "anchor": "identity shortcuts",
+      "vector": {
+        "pages": [
+          4
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          4
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "resnet",
+      "question": "What size image crops are sampled?",
+      "page": 4,
+      "anchor": "224",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "resnet",
+      "question": "How is the learning rate reduced for ImageNet?",
+      "page": 4,
+      "anchor": "learning rate",
+      "vector": {
+        "pages": [
+          7,
+          10,
+          4,
+          7
+        ],
+        "rank": 3
+      },
+      "hybrid": {
+        "pages": [
+          7,
+          10,
+          7,
+          4
+        ],
+        "rank": 4
+      }
+    },
+    {
+      "paper": "resnet",
+      "question": "What layers are used in a bottleneck block?",
+      "page": 6,
+      "anchor": "bottleneck",
+      "vector": {
+        "pages": [
+          6,
+          6,
+          7,
+          3
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          6,
+          6,
+          7,
+          7
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "resnet",
+      "question": "What happens with over a thousand layers on CIFAR?",
+      "page": 8,
+      "anchor": "1202",
+      "vector": {
+        "pages": [
+          1,
+          7
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          1,
+          7
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "resnet",
+      "question": "Which residual network was deployed on the iPhone 16 Pro?",
+      "page": null,
+      "negative": "near-topic",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "resnet",
+      "question": "What currency is used in Thailand?",
+      "page": null,
+      "negative": "unrelated",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "adam",
+      "question": "What does the name Adam refer to?",
+      "page": 1,
+      "anchor": "adaptive moment",
+      "vector": {
+        "pages": [
+          10
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          10
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "adam",
+      "question": "What are the recommended default hyperparameters?",
+      "page": 2,
+      "anchor": "default",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "adam",
+      "question": "How are moving averages corrected for their initial bias?",
+      "page": 2,
+      "anchor": "bias correction",
+      "vector": {
+        "pages": [
+          2,
+          3,
+          3,
+          9
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          2,
+          3,
+          3,
+          9
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "adam",
+      "question": "How is the step size bounded?",
+      "page": 3,
+      "anchor": "step size",
+      "vector": {
+        "pages": [
+          3
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          3
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "adam",
+      "question": "What is the regret bound used to analyze convergence?",
+      "page": 4,
+      "anchor": "regret",
+      "vector": {
+        "pages": [
+          4,
+          4,
+          3,
+          12
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          4,
+          4,
+          12,
+          3
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "adam",
+      "question": "What norm is AdaMax based on?",
+      "page": 9,
+      "anchor": "AdaMax",
+      "vector": {
+        "pages": [
+          9,
+          1,
+          10,
+          8
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          9,
+          1,
+          10,
+          8
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "adam",
+      "question": "Which handwritten digit dataset was used?",
+      "page": 6,
+      "anchor": "MNIST",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "adam",
+      "question": "What architecture was used in the CIFAR-10 experiment?",
+      "page": 7,
+      "anchor": "convolutional",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "adam",
+      "question": "What is the recommended Adam learning rate for GPT-4o fine tuning?",
+      "page": null,
+      "negative": "near-topic",
+      "vector": {
+        "pages": [
+          7,
+          9,
+          7,
+          1
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          1,
+          7,
+          9,
+          5
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "adam",
+      "question": "Where is Mount Kilimanjaro located?",
+      "page": null,
+      "negative": "unrelated",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "dropout",
+      "question": "What issue is reduced by randomly omitting feature detectors?",
+      "page": 1,
+      "anchor": "co-adaptation",
+      "vector": {
+        "pages": [
+          1,
+          1,
+          2
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          1,
+          1,
+          2
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "dropout",
+      "question": "How are hidden units randomly removed?",
+      "page": 2,
+      "anchor": "hidden units",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "dropout",
+      "question": "What happens to weights during testing?",
+      "page": 2,
+      "anchor": "weights",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    },
+    {
+      "paper": "dropout",
+      "question": "Which dataset contains handwritten digits?",
+      "page": 2,
+      "anchor": "MNIST",
+      "vector": {
+        "pages": [
+          2,
+          13
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          2,
+          13
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "dropout",
+      "question": "Which speech recognition dataset is evaluated?",
+      "page": 4,
+      "anchor": "TIMIT",
+      "vector": {
+        "pages": [
+          9,
+          10,
+          3,
+          5
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          9,
+          10,
+          5,
+          3
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "dropout",
+      "question": "Which object recognition dataset contains ten classes?",
+      "page": 5,
+      "anchor": "CIFAR",
+      "vector": {
+        "pages": [
+          4,
+          14,
+          14,
+          4
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          13,
+          14,
+          4,
+          14
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "dropout",
+      "question": "How many digit images are used for training in the MNIST appendix?",
+      "page": 8,
+      "anchor": "training",
+      "vector": {
+        "pages": [
+          8,
+          13,
+          14,
+          2
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          8,
+          13,
+          2,
+          14
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "dropout",
+      "question": "What biological analogy explains the method?",
+      "page": 6,
+      "anchor": "evolution",
+      "vector": {
+        "pages": [
+          6
+        ],
+        "rank": 1
+      },
+      "hybrid": {
+        "pages": [
+          6
+        ],
+        "rank": 1
+      }
+    },
+    {
+      "paper": "dropout",
+      "question": "How did dropout change the classification accuracy of GPT-4V?",
+      "page": null,
+      "negative": "near-topic",
+      "vector": {
+        "pages": [
+          1,
+          6,
+          9,
+          6
+        ],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [
+          6,
+          1,
+          6,
+          9
+        ],
+        "rank": null
+      }
+    },
+    {
+      "paper": "dropout",
+      "question": "Which airline operates flight EK501?",
+      "page": null,
+      "negative": "unrelated",
+      "vector": {
+        "pages": [],
+        "rank": null
+      },
+      "hybrid": {
+        "pages": [],
+        "rank": null
+      }
+    }
+  ]
+}

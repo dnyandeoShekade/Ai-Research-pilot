@@ -67,7 +67,7 @@ export default function ResearchResults({
         claimChecks.length > 0 ||
         validSources.length > 0 ||
         pdfUrl ||
-        (mode === "documents" && documentSources.length > 0)) && (
+        (mode !== "web" && documentSources.length > 0)) && (
         <div className="mx-auto mt-8 grid w-full max-w-7xl grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
           {/* Research Brief Main Panel */}
           {answer && (
@@ -182,7 +182,7 @@ export default function ResearchResults({
           )}
 
           {/* Document Sources Panel (When Asking Documents) */}
-          {mode === "documents" && documentSources.length > 0 && (
+          {mode !== "web" && documentSources.length > 0 && (
             <section className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-xs sm:p-5 lg:col-span-12">
               <h3 className="text-base font-bold text-neutral-900">
                 Document Passages (RAG Semantic Matches)
@@ -216,7 +216,7 @@ export default function ResearchResults({
                     </div>
 
                     <p className="mt-1 text-[11px] text-neutral-500">
-                      Chunk {source.chunkIndex} · Similarity:{" "}
+                      {source.chunkIndex != null ? "Chunk " + source.chunkIndex : "PDF"} · Similarity:{" "}
                       {(source.similarity * 100).toFixed(1)}%
                     </p>
 

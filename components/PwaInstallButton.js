@@ -55,19 +55,30 @@ export default function PwaInstallButton() {
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
     window.addEventListener("appinstalled", handleAppInstalled);
 
+    let registerTask;
+    const idle = typeof window.requestIdleCallback === "function";
     if (
       process.env.NODE_ENV === "production" &&
       "serviceWorker" in navigator &&
       window.isSecureContext
     ) {
-      navigator.serviceWorker
-        .register("/sw.js", { scope: "/", updateViaCache: "none" })
-        .catch((error) => {
-          console.error("Service worker registration failed:", error);
-        });
+      const register = () => {
+        navigator.serviceWorker
+          .register("/sw.js", { scope: "/", updateViaCache: "none" })
+          .catch((error) => {
+            console.error("Service worker registration failed:", error);
+          });
+      };
+      registerTask = idle
+        ? window.requestIdleCallback(register, { timeout: 2000 })
+        : window.setTimeout(register, 250);
     }
 
     return () => {
+      if (registerTask != null) {
+        if (idle) window.cancelIdleCallback(registerTask);
+        else window.clearTimeout(registerTask);
+      }
       window.removeEventListener(
         "beforeinstallprompt",
         handleBeforeInstallPrompt,
@@ -120,7 +131,7 @@ export default function PwaInstallButton() {
                   id="ios-install-title"
                   className="text-lg font-semibold text-slate-900"
                 >
-                  Add ResearchPilot to Home Screen
+                  Add PaperTrail to Home Screen
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-slate-600">
                   In Safari, tap Share, then choose Add to Home Screen and

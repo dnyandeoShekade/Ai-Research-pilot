@@ -1,0 +1,50 @@
+[
+  {
+    "question": "Which figure depicts scaled dot-product and multi-head attention side by side?",
+    "pages": [
+      4
+    ]
+  },
+  {
+    "question": "Why can heads attend to different representation subspaces?",
+    "pages": [
+      5
+    ]
+  },
+  {
+    "question": "How do sines and cosines encode token positions?",
+    "pages": [
+      6
+    ]
+  },
+  {
+    "question": "What values of beta are used by the Adam optimizer?",
+    "pages": [
+      7
+    ]
+  },
+  {
+    "question": "How many warmup steps does the learning rate schedule use?",
+    "pages": [
+      7
+    ]
+  },
+  {
+    "question": "What is the smoothing value during training and how does it affect perplexity?",
+    "pages": [
+      8
+    ]
+  },
+  {
+    "question": "Where does Table 3 compare variations on the architecture?",
+    "pages": [
+      9
+    ]
+  },
+  {
+    "question": "How are encoder and decoder stacks organized?",
+    "pages": [
+      3
+    ]
+  }
+]

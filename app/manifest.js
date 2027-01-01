@@ -1,7 +1,7 @@
 export default function manifest() {
   return {
-    name: "ResearchPilot AI",
-    short_name: "ResearchPilot",
+    name: "PaperTrail",
+    short_name: "PaperTrail",
     description: "AI-powered research and research automation platform.",
     start_url: "/",
     display: "standalone",
