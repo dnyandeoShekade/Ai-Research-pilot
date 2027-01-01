@@ -1,9 +1,12 @@
-const SHELL_CACHE = "papertrail-shell-v2";
-const STATIC_CACHE = "papertrail-static-v2";
+const SHELL_CACHE = "papertrail-shell-v3";
+const STATIC_CACHE = "papertrail-static-v3";
 const STATIC_ASSETS = [
   "/manifest.webmanifest",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
+  "/icons/orbit-192.png",
+  "/icons/orbit-512.png",
+  "/icons/orbit-maskable.png",
+  "/icons/orbit-apple.png",
+  "/icons/orbit-small.png",
   "/offline.html",
 ];
 

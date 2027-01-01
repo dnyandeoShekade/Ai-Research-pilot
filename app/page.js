@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ScanSearch, Plus } from "lucide-react";
+import Image from "next/image";
+import { Plus } from "lucide-react";
 import Link from "next/link";
 import ResearchForm from "../components/ResearchForm";
 import dynamic from "next/dynamic";
@@ -279,7 +280,7 @@ export default function Home() {
     <main className="pilot">
       <header className="mast">
         <div>
-          <Link href="/"><ScanSearch className="logo" size={30} strokeWidth={2.2}/>PaperTrail</Link>
+          <Link href="/"><Image className="orbit-brand" alt="" src="/icons/orbit-small.png" width={40} height={40} unoptimized priority/>PaperTrail</Link>
           <div className="flex items-center gap-3"><PwaInstallButton/>
             <button type="button" className="new flex items-center gap-1 text-sm text-blue-800" disabled={loading||uploadLoading} onClick={()=>window.location.reload()}><Plus size={16}/>New search</button>
           </div>

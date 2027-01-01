@@ -6,7 +6,7 @@ export const metadata = {
   applicationName: "PaperTrail",
   manifest: "/manifest.webmanifest",
   icons: {
-    apple: "/icons/icon-192.png",
+    apple: "/icons/orbit-apple.png",
   },
   appleWebApp: {
     capable: true,
